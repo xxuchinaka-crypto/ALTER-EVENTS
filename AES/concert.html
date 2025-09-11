@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concert Page</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+  <div class="container">
+    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom">
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+        <svg class="bi me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
+        <span class="fs-4">AES.COM</span>
+      </a>
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="Home.html" class="nav-link">Home</a></li>
+        <li class="nav-item"><a href="concert.html" class="nav-link active">concert</a></li>
+        <li class="nav-item"><a href="ซื้อบัตร.html" class="nav-link">ซื้อบัตร</a></li>
+        <li class="nav-item"><a href="แนะนำ.html" class="nav-link">แนะนำ</a></li>
+        <li class="nav-item"><a href="รายงาน.html" class="nav-link">รายงาน</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <!-- Carousel -->
+  <div class="container">
+    <div id="concertCarousel" class="carousel slide mb-5" data-bs-ride="carousel">
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="images/12_20250826193715.jpg" class="d-block w-100" alt="Concert Banner 1">
+        </div>
+        <div class="carousel-item">
+          <img src="images/blackpink.jpg" class="d-block w-100" alt="Concert Banner 2">
+        </div>
+        <div class="carousel-item">
+          <img src="images/12_20250828182029.jpg" class="d-block w-100" alt="Concert Banner 3">
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#concertCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#concertCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Concert Section -->
+  <div class="container">
+    <h3 class="mb-4 fw-bold text-primary">AES Concert</h3>
+    <div class="row">
+      
+      <!-- Jennie Concert -->
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/250125-jennie-the-ruby-experienc.jpg" class="card-img-top" alt="Jennie The Ruby Experience">
+          <div class="card-body">
+            <h5 class="card-title">Jennie – The Ruby Experience</h5>
+            <p class="card-text">Impact Arena | 25 Jan 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BLACKPINK Concert -->
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/blackpink-world-tour-deadline-in.jpg" class="card-img-top" alt="BLACKPINK World Tour">
+          <div class="card-body">
+            <h5 class="card-title">BLACKPINK World Tour</h5>
+            <p class="card-text">Rajamangala Stadium | 10 Mar 2025</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- aespa Concert -->
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/Aespa_Parallel_Line_Tour_Poster.jpeg" class="card-img-top" alt="aespa SYNK: Parallel Line Tour">
+          <div class="card-body">
+            <h5 class="card-title">aespa – SYNK: Parallel Line Tour</h5>
+            <p class="card-text">Impact Arena | 11 Aug 2024</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Lisa Concert -->
+      <div class="col-md-6 mb-4">
+        <div class="card h-100 shadow-sm">
+          <img src="images/jtlqafyugekl7b0diwfl.jpg" class="card-img-top" alt="Lisa Fan Meetup">
+          <div class="card-body">
+            <h5 class="card-title">Lisa – Fan meetup</h5>
+            <p class="card-text">lalisa | 16 Aug 2024</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
+

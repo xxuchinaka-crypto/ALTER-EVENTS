@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css" rel="stylesheet" >
+  <style>
+    body {
+      background-image: url("images/14_20250828183707.png");
+      background-size: cover;       /* ให้เต็มจอ */
+      background-repeat: no-repeat; /* ไม่ซ้ำ */
+      background-position: center;  /* จัดตรงกลาง */
+      background-attachment: fixed; /* เลื่อนแล้วพื้นหลังอยู่กับที่ */
+    }
+
+    /* ทำให้กล่องอ่านง่ายขึ้นบนพื้นหลัง */
+    .content-box {
+      background-color: rgba(255, 255, 255, 0.8);
+      padding: 20px;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="d-flex flex-wrap justify-content-center py-3 mb-4 border-bottom content-box">
+      <a href="/" class="d-flex align-items-center mb-3 mb-md-0 me-md-auto link-body-emphasis text-decoration-none">
+        <svg class="bi me-2" width="40" height="32" aria-hidden="true"><use xlink:href="#bootstrap"></use></svg>
+        <span class="fs-4">AES.COM</span>
+      </a>
+      <ul class="nav nav-pills">
+        <li class="nav-item"><a href="Home.html" class="nav-link active" aria-current="page">Home</a></li>
+        <li class="nav-item"><a href="concert.html" class="nav-link">concert</a></li>
+        <li class="nav-item"><a href="ซื้อบัตร.html" class="nav-link">ซื้อบัตร</a></li>
+        <li class="nav-item"><a href="แนะนำ.html" class="nav-link">แนะนำ</a></li>
+        <li class="nav-item"><a href="รายงาน.html" class="nav-link">รายงาน</a></li>
+      </ul>
+    </header>
+  </div>
+
+  <div class="container content-box mb-4">
+    <iframe width="100%" height="500"
+      src="https://www.youtube.com/embed/fcaxwAHqT20"
+      title="YouTube video player" frameborder="0"
+      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+      referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+    </iframe>
+  </div>
+  <form id="ticketForm" class="p-4 border rounded shadow-sm bg-light">
+  <div class="mb-3">
+    <label for="customerName" class="form-label">ชื่อ-นามสกุล</label>
+    <input type="text" class="form-control" id="customerName" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="customerEmail" class="form-label">อีเมล</label>
+    <input type="email" class="form-control" id="customerEmail" required>
+  </div>
+
+  <div class="mb-3">
+    <label for="concertSelect" class="form-label">เลือกคอนเสิร์ต</label>
+    <select id="concertSelect" class="form-select" required>
+      <option value="">-- เลือกคอนเสิร์ต --</option>
+      <option value="Jennie">Jennie – The Ruby Experience</option>
+      <option value="BLACKPINK">BLACKPINK World Tour</option>
+      <option value="aespa">aespa – SYNK: Parallel Line Tour</option>
+      <option value="Lisa">Lisa – Fan meetup</option>
+    </select>
+  </div>
+
+  <div class="mb-3">
+    <label for="ticketCount" class="form-label">จำนวนบัตร</label>
+    <input type="number" class="form-control" id="ticketCount" min="1" max="10" required>
+  </div>
+
+  <button type="submit" class="btn btn-danger w-100">ยืนยันการซื้อ</button>
+</form>
+
+<script>
+  // ✅ อ่านคอนเสิร์ตจาก URL ถ้ามี (ตอนกดซื้อบัตรจาก concert.html)
+  const urlParams = new URLSearchParams(window.location.search);
+  const concert = urlParams.get("concert");
+  if (concert) {
+    document.getElementById("concertSelect").value = concert;
+  }
+
+  // ✅ จับ event เมื่อกด submit
+  document.getElementById("ticketForm").addEventListener("submit", function(e) {
+    e.preventDefault(); // ป้องกันไม่ให้ฟอร์ม reload หน้า
+
+    const name = document.getElementById("customerName").value;
+    const email = document.getElementById("customerEmail").value;
+    const concert = document.getElementById("concertSelect").value;
+    const tickets = document.getElementById("ticketCount").value;
+
+    // ส่งข้อมูลไปหน้า success.html โดยใส่ไว้ใน query string
+    window.location.href = `success.html?name=${encodeURIComponent(name)}&email=${encodeURIComponent(email)}&concert=${encodeURIComponent(concert)}&tickets=${tickets}`;
+  });
+</script>
+
+
+  <div class="container content-box mt-4">
+    <h2>AES / ALTER EVENTS 2025 Thanetphon</h2>
+    <p>ยินดีต้อนรับเข้าสู่เว็บไซต์ของเรา</p>
+  </div>
+</body>
+</html>
+
